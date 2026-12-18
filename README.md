@@ -1,33 +1,47 @@
 # One dataset, four charts
 
-**[Open the Python notebook](simple-data-visualization.ipynb)** · [Mohamed Farouk](https://github.com/mfarouk2012-cell)
+**Which category is largest?** A bar chart makes the answer easy to spot. Now ask what fraction of the total it represents. Would you still choose the same chart?
 
-Which chart makes it easiest to spot the largest value? The notebook plots the same six numbers four ways, then puts the charts side by side.
+[**Open the notebook**](simple-data-visualization.ipynb) · [Try the interactive charts](https://mfarouk2012-cell.github.io/#charts) · [View the full-size figure](assets/four-charts.png)
 
-| Category | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---:|---:|---:|---:|---:|---:|
-| Value | 25 | 40 | 35 | 50 | 18 | 12 |
+![Four views of six values. Category 4 is largest at 50, accounting for 27.8% of the total of 180.](assets/four-charts.png)
 
-## What to look for
+## Reading the comparison
 
-- **Bar chart** — Compare categories 2 and 4. Their heights differ by 10.
-- **Pie chart** — The highlighted slice represents category 4, or 50 of the 180 total.
-- **Line chart** — Follow the drop from 50 to 18. Connecting the points makes sense when the categories have a meaningful order.
-- **Scatter plot** — The fitted line uses the positions of the categories. Try changing their order to see how the slope changes.
+The six values are illustrative. Each chart keeps the same order, and gold marks the largest value.
 
-## Run it locally
+| Question | Chart | What the original data show |
+|---|---|---|
+| Which category leads? | Bar | C4 reaches 50, ten units above C2. |
+| Where is the largest drop? | Line | The value falls by 32 from C4 to C5. |
+| Does order matter? | Scatter | Reversing the six values reverses the slope of the fitted line. |
+| How much does C4 contribute? | Pie | 50 out of 180, or about 27.8%. |
 
-Download the [notebook](simple-data-visualization.ipynb). In the folder where you saved it, run the following commands in a Python 3 environment.
+C1 through C6 are category labels. Connect them with a line only when their order has meaning. The scatter plot uses positions 1 through 6 to illustrate why the choice of order matters.
+
+## Try changing one number
+
+Open the [notebook](simple-data-visualization.ipynb) and find the first code cell.
+
+```python
+values = [25, 40, 35, 50, 18, 12]
+```
+
+Change the last value to `52` and run all cells. The total becomes **220**, and the gold highlight moves to **C6**. Try `50` instead and see how the charts handle a tie.
+
+## Run locally
+
+Use Python 3.12 or 3.13. From the repository folder, run these commands in a virtual environment.
 
 ```sh
-python -m pip install jupyterlab matplotlib numpy pandas seaborn
+python -m pip install -r requirements.txt jupyterlab
 python -m jupyterlab simple-data-visualization.ipynb
 ```
 
-In JupyterLab, run the cells from top to bottom. With the original values, the mean and median are both 30.
+Choose **Run → Run All Cells**. The notebook uses NumPy and Matplotlib. All six values are in the first code cell, so no data download or API key is needed.
 
-## Try a change
+To check the calculations and figures without launching Jupyter, run `python -m unittest discover -s tests -v`.
 
-In **USER CUSTOMIZATION SECTION**, change the last value from `12` to `52` and run all cells again. Which chart makes the new maximum easiest to find? The pie chart still highlights the fourth slice because its position is set by `explode`. Move the `0.1` to the last position to highlight category 6.
+---
 
-[Author website](https://mfarouk2012-cell.github.io/) · [More Python examples](https://mfarouk2012-cell.github.io/#library)
+[**Mohamed Farouk**](https://github.com/mfarouk2012-cell) · [Author website](https://mfarouk2012-cell.github.io/) · [Python code library](https://mfarouk2012-cell.github.io/#library)
